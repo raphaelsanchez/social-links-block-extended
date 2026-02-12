@@ -1,0 +1,34 @@
+{
+	"name": "social-links-block-extended",
+	"version": "1.0.0",
+	"description": "Extends the core Social Link block with additional social networks.",
+	"author": "Raphael Sanchez <https://raphaelsanchez.design>",
+	"license": "GPL-2.0-or-later",
+	"keywords": [
+		"wordpress",
+		"block",
+		"social-links",
+		"gutenberg"
+	],
+	"homepage": "https://github.com/raphaelsanchez/social-links-block-extended#readme",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/raphaelsanchez/social-links-block-extended.git"
+	},
+	"bugs": {
+		"url": "https://github.com/raphaelsanchez/social-links-block-extended/issues"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^31.4.0"
+	},
+	"scripts": {
+		"build": "wp-scripts build",
+		"start": "wp-scripts start",
+		"check-engines": "wp-scripts check-engines",
+		"format": "wp-scripts format",
+		"lint:css": "wp-scripts lint-style",
+		"lint:js": "wp-scripts lint-js",
+		"lint:pkg-json": "wp-scripts lint-pkg-json",
+		"plugin-zip": "wp-scripts plugin-zip"
+	}
+}
