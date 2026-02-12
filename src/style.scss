@@ -16,8 +16,30 @@
  * For light backgrounds, use a dark text color: (brand-color, #333).
  */
 $social-links-block-extended-services: (
-	"linktree": (#44e664, #111),
-	"substack": (#fa6817, #fff),
+	"apple-podcast": (
+		#c762f2,
+		#fff,
+	),
+	"buymeacoffee": (
+		#ffdd00,
+		inherit,
+	),
+	"calendly": (
+		#246bf4,
+		#fff,
+	),
+	"linktree": (
+		#44e664,
+		#111,
+	),
+	"notion": (
+		#000,
+		#fff,
+	),
+	"substack": (
+		#fa6817,
+		#fff,
+	),
 );
 
 /**
@@ -28,15 +50,16 @@ $social-links-block-extended-services: (
  * @param {color}  $text-color - Text color on brand background.
  */
 @mixin social-links-block-extended-brand($slug, $color, $text-color: #fff) {
-
 	/* Default: icon + label in a colored circle */
-	:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-#{$slug} {
+	:where(.wp-block-social-links:not(.is-style-logos-only))
+		.wp-social-link-#{$slug} {
 		background-color: $color;
 		color: $text-color;
 	}
 
 	/* Logos-only: icon color only, no background */
-	:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-#{$slug} {
+	:where(.wp-block-social-links.is-style-logos-only)
+		.wp-social-link-#{$slug} {
 		color: $color;
 	}
 }
