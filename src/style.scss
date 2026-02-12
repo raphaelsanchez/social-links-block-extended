@@ -1,0 +1,51 @@
+/**
+ * Brand colors for extended social link services.
+ *
+ * Add new services to $social-links-block-extended-services map.
+ * Each entry: slug: (brand-color, text-color-on-brand).
+ * For light backgrounds, use a dark text color: (brand-color, #333).
+ *
+ * @package Social_Links_Block_Extended
+ */
+
+@use "sass:list";
+
+/**
+ * Add new services to the map.
+ * Each entry: slug: (brand-color, text-color-on-brand).
+ * For light backgrounds, use a dark text color: (brand-color, #333).
+ */
+$social-links-block-extended-services: (
+	"linktree": (#44e664, #111),
+	"substack": (#fa6817, #fff),
+);
+
+/**
+ * Applies brand colors for a social link service.
+ *
+ * @param {string} $slug       - CSS class suffix (e.g. linktree).
+ * @param {color}  $color      - Brand color for bg or icon.
+ * @param {color}  $text-color - Text color on brand background.
+ */
+@mixin social-links-block-extended-brand($slug, $color, $text-color: #fff) {
+
+	/* Default: icon + label in a colored circle */
+	:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-#{$slug} {
+		background-color: $color;
+		color: $text-color;
+	}
+
+	/* Logos-only: icon color only, no background */
+	:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-#{$slug} {
+		color: $color;
+	}
+}
+
+/* Generate styles for each service in the map */
+
+@each $slug, $colors in $social-links-block-extended-services {
+	$color: list.nth($colors, 1);
+	$text-color: list.nth($colors, 2);
+
+	@include social-links-block-extended-brand($slug, $color, $text-color);
+}
